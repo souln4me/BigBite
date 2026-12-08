@@ -20,12 +20,21 @@ const Boleta = require('./models/boleta');
 const AnulacionPedido = require('./models/anulacionPedido');
 const TokenConfirmacion = require('./models/tokenConfirmacion');
 const Sesion = require('./models/sesion');
+const OrdenCocina = require('./models/ordenCocina');
 
-const JWT_SECRET = "1234";
+const JWT_SECRET = process.env.JWT_SECRET;
+const MONGODB_URI = process.env.MONGODB_URI;
 
-mongoose.connect('mongodb://localhost:27017/bd-bigbite')
-    .then(() => console.log("✅ Conectado a MongoDB"))
-    .catch(err => console.error("Error MongoB:", err));
+if (!JWT_SECRET || !MONGODB_URI) {
+    throw new Error("Missing required environment variables.");
+}
+
+mongoose.connect(MONGODB_URI)
+    .then(() => console.log("Connected to MongoDB"))
+    .catch(err => {
+        console.error("MongoDB connection error:", err);
+        process.exit(1);
+    });
 
 // -----------------------------
 // --- 2. SCHEMAS (TypeDefs) ---
@@ -1363,9 +1372,11 @@ async function startServer() {
     await apolloServer.start();
 
     apolloServer.applyMiddleware({ app, path: '/graphql', cors: false });
+    app.use(express.static(require('path').join(__dirname, 'website')));
 
-    app.listen(8157, () => {
-        console.log("Servidor Iniciado en http://localhost:8157/graphql");
+    app.listen(8157, '127.0.0.1', () => {
+        console.log("Frontend: http://127.0.0.1:8157/inicio.html");
+        console.log("GraphQL: http://127.0.0.1:8157/graphql");
     });
 }
 
