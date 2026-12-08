@@ -27,7 +27,7 @@
 
 Big Bite is a full-stack web application designed to simulate the operations of a gourmet burger restaurant.
 
-Originally developed as part of the Web and Mobile Development course at Universidad Andrés Bello, Chile, the project integrates a customer-facing website, an administrative dashboard, and a GraphQL API backed by MongoDB.
+Independently developed as part of the Web and Mobile Development course at Universidad Andrés Bello, Chile, the project integrates a customer-facing website, an administrative dashboard, and a GraphQL API backed by MongoDB.
 
 The repository has been restored and documented to provide a reproducible local demonstration for educational and portfolio purposes.
 
@@ -260,7 +260,7 @@ Database changes are preserved in the Docker volume, including user profiles, pr
 | Degree | Civil Engineering in Computer Science |
 | Course | Web and Mobile Development |
 | Year | 2025 |
-| Project Type | Academic team project |
+| Project Type | Individual academic project |
 
 ## ⟡ Project Status
 
