@@ -1,24 +1,28 @@
 {
   "name": "big-bite",
   "version": "1.0.0",
-  "description": "",
+  "description": "Academic full-stack restaurant management system.",
   "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "nodemon server.js"
+    "start": "node --env-file=.env server.js",
+    "dev": "node --watch --env-file=.env server.js"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/souln4me/Big-Bite---DWM.git"
+    "url": "git+https://github.com/souln4me/BigBite.git"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "restaurant",
+    "full-stack",
+    "graphql",
+    "mongodb"
+  ],
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/souln4me/Big-Bite---DWM/issues"
+    "url": "https://github.com/souln4me/BigBite/issues"
   },
-  "homepage": "https://github.com/souln4me/Big-Bite---DWM#readme",
+  "homepage": "https://github.com/souln4me/BigBite#readme",
   "dependencies": {
     "apollo-server-express": "^3.13.0",
     "bcrypt": "^6.0.0",
